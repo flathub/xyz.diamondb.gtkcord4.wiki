@@ -17,7 +17,7 @@ git clone https://github.com/diamondburned/gtkcord4.git # --branch=v0.0.10 (late
 
 2. update go modules
 ```bash
-flatpak-go-mod ./gtkcord4
+$GOBIN/flatpak-go-mod ./gtkcord4
 cat go.mod.yml >> xyz.diamondb.gtkcord4.yml
 ```
 
