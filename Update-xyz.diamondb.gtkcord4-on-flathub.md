@@ -2,6 +2,7 @@
 After doing this once you do not need to do this again.
 
 1. install `flatpak-builder` with your package manager if not already installed
+2. `flatpak install org.gnome.Sdk/x86_64/43 org.freedesktop.Sdk.Extension.golang` if not present
 2. install `flatpak-go-mod` [(🔗️)](https://github.com/flatpak/flatpak-builder-tools/blob/c60dcb2dcd504dd87491d0b6cca8317d624b51b3/go-modules/README.md#usage) if not already installed: `go install github.com/dennwc/flatpak-go-mod@latest`
 3. [enable notifications](https://github.com/diamondburned/gtkcord4) for new releases to timely update the flatpak
 
@@ -21,7 +22,7 @@ $GOBIN/flatpak-go-mod ./gtkcord4
 cat go.mod.yml >> xyz.diamondb.gtkcord4.yml
 ```
 
-3. edit `xyz.diamondb.gtkcord4.yml`, fix indentation, remove everything between `# Workaround for Go modules...` around line 42 all the way to just before the freshly appended go modules stuff
+3. edit `xyz.diamondb.gtkcord4.yml`, **fix indentation**, **update sources: tag:**, remove everything between `# Workaround for Go modules...` around line 42 all the way to just before the freshly appended go modules stuff
 
 4. update the metainfo/appdata .xml file
 ```bash
@@ -36,7 +37,7 @@ git diff > ../metainfo.patch
 
 5. build
 ```bash
-flatpak-builder build xyz.diamondb.gtkcord4.yml --user --install
+cd .. && flatpak-builder build xyz.diamondb.gtkcord4.yml --user --install
 ```
 - Watch your favorite anime or something, it takes about one episode to compile.
 - If it fails, make fixes and run the above command again, appending `--force-clean`. 
