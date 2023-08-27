@@ -13,7 +13,7 @@ After doing this once you do not need to do this again.
 ```bash
 git clone git@github.com:flathub/xyz.diamondb.gtkcord4.git && cd xyz.diamondb.gtkcord4
 git checkout -b version_update
-git clone https://github.com/diamondburned/gtkcord4.git # --branch=v0.0.10 (latest tag if != latest commit)
+git clone git@github.com:diamondburned/gtkcord4.git # --branch=v0.0.11 (latest tag if != latest commit)
 ```
 
 2. update go modules
